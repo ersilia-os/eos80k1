@@ -1,0 +1,39 @@
+{
+  "eos_id": "eos80k1",
+  "slug": "bioactivity-similarity-index",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "Trained on pairs of molecules, not single ones. The pairs were not published, but the authors' scripts make them from ChEMBL 33. Part of the negatives are decoys that were never tested.",
+  "licence_note": "ChEMBL is CC BY-SA 3.0.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chembl33-bsi-pairs",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "Pairs of ChEMBL 33 ligands, similar or not similar in the proteins they bind (BSI-Large)",
+      "label_type": "binarised",
+      "label_rule": "1: both molecules active (pChEMBL above 6.5) on the same protein; 0: one active, the other inactive or a decoy",
+      "label_origin": "measured",
+      "negatives": "borrowed",
+      "reason_code": "not_released",
+      "reason": "The authors' pairs were not published, so the link goes to ChEMBL 33, from which their scripts make them.",
+      "dataset_url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_33/",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "Paper (PMC12698616), Methods; process_chembl_db.py and train_BSI_model.py in gschottlender/bioactivity-similarity-index; the model ships BSI_Large.pth.",
+      "confidence": "high",
+      "note": "Negatives are pairs of an active molecule with an inactive one (pChEMBL below 4.5, or marked inactive in ChEMBL) or with a decoy. The numbers of pairs and molecules are not given. The authors chose the cuts."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
